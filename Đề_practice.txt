@@ -1,0 +1,165 @@
+# PE_MSS301_SU25_TrialTest_Alternative
+## SUMMER 2025
+
+**Subject:** MSS301  
+**Duration:** 85 minutes
+
+## INSTRUCTIONS
+
+Please read the instructions carefully before doing the questions.
+
+• You are NOT allowed to use any other materials. You are NOT allowed to use any device to share data with others.
+
+• You must use IDE as IntelliJ IDEA 2023 or later, MSSQL Server 2019 or later for your development tools.
+
+### IMPORTANT – Before you start doing your solution, MUST do the following steps:
+
+1. To do your program, you must use Spring REST, Database Per Service, API Gateway Microservice architecture. Note that you are not allowed to connect directly to the database from REST Controller, every database connection must be used with Service and Repository. The database connection string must get from application.properties file. In the case your program connects directly to the database from a REST Controller or hardcode connection string, you will get 0 point.
+
+2. If there are syntax errors or compilation errors in your PE program, you will not pass the PE requirements, the point will be 0.
+
+3. Create 4 Microservice Projects in IntelliJ IDEA named **MSUser_StudentCode**, **MSPublisher_StudentCode**, **MSProduct_StudentCode**, **APIGateway_StudentCode**.
+
+4. Create your MS SQL database named **MSS301Summer25DBUser**, **MSS301Summer25DBPublisher**, **MSS301Summer25DBProduct** using a code-first approach with JPA/Hibernate, and ensure that it includes the data provided in the PE_MSS301_SU25_TrialTest_Note file.
+
+5. Your work will be considered invalid (0 point) if your code inserts stuff that is unrelated to the test.
+
+---
+
+## DATABASE DESIGN
+
+A MS SQL Server database will be created to persist the data and it will be used for reading and managing data.
+
+The Figure below is a part of Summer2025GamingStoreDB database.
+
+### Database Schema:
+
+**MSS301Summer25DBUser**
+- **UserAccounts** table
+  - UserID (PK, int, Identity)
+  - Username (nvarchar(100), unique, not null)
+  - PasswordHash (nvarchar(255), not null)
+  - FullName (nvarchar(150), not null)
+  - PhoneNumber (nvarchar(15))
+  - RoleID (int, not null)
+  - IsActive (bit, not null, default 1)
+  - CreatedDate (datetime, not null)
+
+**MSS301Summer25DBPublisher**
+- **Publishers** table
+  - PublisherID (PK, int, Identity)
+  - PublisherName (nvarchar(200), not null)
+  - Country (nvarchar(100))
+  - Website (nvarchar(255))
+  - EstablishedYear (int)
+  - IsActive (bit, not null, default 1)
+
+- **Games** table
+  - GameID (PK, int, Identity)
+  - GameTitle (nvarchar(200), not null)
+  - PublisherID (FK, int, not null)
+  - Price (decimal(10,2), not null)
+  - ReleaseDate (date, not null)
+  - Description (nvarchar(500))
+  - StockQuantity (int, not null)
+  - Rating (decimal(3,2))
+
+**MSS301Summer25DBProduct**
+- **GameCategories** table
+  - CategoryID (PK, int, Identity)
+  - CategoryName (nvarchar(100), not null, unique)
+  - Description (nvarchar(300))
+  - IsActive (bit, not null, default 1)
+
+- **Games** table
+  - GameID (PK, int, Identity)
+  - GameTitle (nvarchar(200), not null)
+  - CategoryID (FK, int, not null)
+  - Price (decimal(10,2), not null)
+  - ReleaseDate (date, not null)
+  - Description (nvarchar(500))
+  - StockQuantity (int, not null)
+  - Rating (decimal(3,2))
+  - CoverImage (nvarchar(255))
+
+**Note that:** Role: Administrator = 1; Moderator = 2; ContentManager = 3; Customer = 4
+
+---
+
+## Task 1. Setup Environment
+
+1. **(3.0 points)** Create 4 Microservice projects in IntelliJ IDEA. Database migration using JPA/Hibernate.
+   - **MSUser_StudentCode** with DB named **MSS301Summer25DBUser** (UserAccounts table)
+   - **MSPublisher_StudentCode** with DB named **MSS301Summer25DBPublisher** (Publishers and Games tables)
+   - **MSProduct_StudentCode** with DB named **MSS301Summer25DBProduct** (GameCategories and Games tables)
+   - **APIGateway_StudentCode** - A single entry point for all client requests, routing traffic to the appropriate microservices.
+
+2. **(1.0 point)** Check authentication/authorization using JSON Web Token (JWT) for Spring REST Project (Using Username/Password and Active account).
+
+---
+
+## Task 2. Implement CRUD actions with Spring Boot Microservices using API Gateway and Database per Service.
+
+3. **(1.0 point)** List all items in Games table (the information includes all information in this table, CategoryName from GameCategories table). Note that, No permissions for this function.
+
+4. **(1.0 point)** Check if login successfully with Administrator role, delete the selected item in Games table with the updating other related Microservices.
+
+5. **(2.0 points)** Check if login successfully with Administrator role, add new item with the following requirements:
+   - The new item will display at the top of the list.
+   - All fields are required.
+   - Value for StockQuantity <= 500 and >= 1.
+   - Value for GameTitle is greater than 5 characters.
+   - Value for ReleaseDate = Current date
+   
+   And then update other related Microservices.
+
+6. **(1.0 points)** Check if login successfully with Administrator role, update the existing item with the requirements are same as add function. And then update other related Microservices.
+
+---
+
+## Task 3. Design Postman Script components/pages.
+
+7. **(1.0 point)** Create Postman Script for testing
+   - **API Gateway** - A single entry point for all client requests, routing traffic to the appropriate downstream microservices.
+   - **Microservices**
+     - UserService: Manages login process.
+     - PublisherService: Manages information of publishers.
+     - ProductService: Manages games, which will have a relationship with a publisher.
+
+---
+
+## SAMPLE DATA
+
+### UserAccounts
+| UserID | Username | PasswordHash | FullName | PhoneNumber | RoleID | IsActive | CreatedDate |
+|--------|----------|--------------|----------|-------------|--------|----------|-------------|
+| 1 | admin | hashed_pwd_1 | System Admin | 0901234567 | 1 | 1 | 2025-01-01 |
+| 2 | moderator1 | hashed_pwd_2 | John Moderator | 0912345678 | 2 | 1 | 2025-01-05 |
+| 3 | content_mgr | hashed_pwd_3 | Jane Manager | 0923456789 | 3 | 1 | 2025-01-10 |
+| 4 | customer1 | hashed_pwd_4 | Alice Customer | 0934567890 | 4 | 1 | 2025-01-15 |
+
+### Publishers
+| PublisherID | PublisherName | Country | Website | EstablishedYear | IsActive |
+|-------------|---------------|---------|---------|-----------------|----------|
+| 1 | Epic Games Studio | USA | www.epicgames.com | 1991 | 1 |
+| 2 | Ubisoft Entertainment | France | www.ubisoft.com | 1986 | 1 |
+| 3 | CD Projekt Red | Poland | www.cdprojektred.com | 1994 | 1 |
+
+### GameCategories
+| CategoryID | CategoryName | Description | IsActive |
+|------------|--------------|-------------|----------|
+| 1 | Action | Fast-paced gameplay | 1 |
+| 2 | RPG | Role-playing games | 1 |
+| 3 | Strategy | Strategic thinking required | 1 |
+| 4 | Adventure | Story-driven games | 1 |
+
+### Games (MSS301Summer25DBProduct)
+| GameID | GameTitle | CategoryID | Price | ReleaseDate | Description | StockQuantity | Rating | CoverImage |
+|--------|-----------|------------|-------|-------------|-------------|---------------|--------|------------|
+| 1 | Cyber Legends 2077 | 2 | 59.99 | 2025-03-15 | Futuristic RPG | 250 | 4.8 | cyber2077.jpg |
+| 2 | Warriors of Valhalla | 1 | 49.99 | 2025-02-20 | Viking action game | 180 | 4.5 | valhalla.jpg |
+| 3 | Empire Builder | 3 | 39.99 | 2025-01-30 | Build your empire | 120 | 4.2 | empire.jpg |
+
+---
+
+**END OF EXAMINATION**

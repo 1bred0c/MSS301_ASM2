@@ -1,0 +1,33 @@
+services:
+  api-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: apigateway-se181735:latest
+    container_name: api-gateway-se181735
+    ports:
+      - "8000:8000"
+    environment:
+      # Service URLs - use host.docker.internal for standalone
+      - AUTH_SERVICE_URL=http://host.docker.internal:8101
+      - PUBLISHER_SERVICE_URL=http://host.docker.internal:8201
+      - PRODUCT_SERVICE_URL=http://host.docker.internal:8301
+      # JWT Configuration
+      - JWT_SECRET=w8AXNkJr2x7P6VYJlxXloSRT7yyAqgoaN+1mA0csR0i79X0Xp3zR9qVZDK+cdvZqJMXgvPAGXFIwOJm3LQ8+Aw==
+      # CORS Configuration
+      - CORS_ALLOWED_ORIGINS=http://localhost:5173
+    networks:
+      - microservices-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://localhost:8000/actuator/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  microservices-network:
+    driver: bridge
+    name: mss301-network
+

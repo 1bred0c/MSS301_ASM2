@@ -1,0 +1,114 @@
+
+services:
+  # User Service (Authentication)
+  user-service:
+    build:
+      context: ./MSUser_SE181735
+      dockerfile: Dockerfile
+    image: msuser-se181735:latest
+    container_name: user-service
+    ports:
+      - "8101:8101"
+    environment:
+      - DB_URL=jdbc:postgresql://ep-shy-field-a1awinlu-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require
+      - DB_USERNAME=neondb_owner
+      - DB_PASSWORD=npg_BE6SelL4MpOR
+      - JWT_SECRET=w8AXNkJr2x7P6VYJlxXloSRT7yyAqgoaN+1mA0csR0i79X0Xp3zR9qVZDK+cdvZqJMXgvPAGXFIwOJm3LQ8+Aw==
+      - JWT_EXPIRATION=3600000
+    networks:
+      - microservices-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://localhost:8101/actuator/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # Publisher Service
+  publisher-service:
+    build:
+      context: ./MSPublisher_SE181735
+      dockerfile: Dockerfile
+    image: mspublisher-se181735:latest
+    container_name: publisher-service
+    ports:
+      - "8201:8201"
+    environment:
+      - DB_URL=jdbc:postgresql://ep-shy-field-a1awinlu-pooler.ap-southeast-1.aws.neon.tech/PublisherDB?user=neondb_owner&password=npg_BE6SelL4MpOR&sslmode=require
+      - DB_USERNAME=neondb_owner
+      - DB_PASSWORD=npg_BE6SelL4MpOR
+      - JWT_SECRET=w8AXNkJr2x7P6VYJlxXloSRT7yyAqgoaN+1mA0csR0i79X0Xp3zR9qVZDK+cdvZqJMXgvPAGXFIwOJm3LQ8+Aw==
+      - JWT_EXPIRATION=3600000
+    networks:
+      - microservices-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://localhost:8201/actuator/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # Product Service
+  product-service:
+    build:
+      context: ./MSProduct_SE181735
+      dockerfile: Dockerfile
+    image: msproduct-se181735:latest
+    container_name: product-service
+    ports:
+      - "8301:8301"
+    environment:
+      - DB_URL=jdbc:postgresql://ep-shy-field-a1awinlu-pooler.ap-southeast-1.aws.neon.tech/ProductDB?user=neondb_owner&password=npg_BE6SelL4MpOR&sslmode=require
+      - DB_USERNAME=neondb_owner
+      - DB_PASSWORD=npg_BE6SelL4MpOR
+      - JWT_SECRET=w8AXNkJr2x7P6VYJlxXloSRT7yyAqgoaN+1mA0csR0i79X0Xp3zR9qVZDK+cdvZqJMXgvPAGXFIwOJm3LQ8+Aw==
+      - JWT_EXPIRATION=3600000
+      - PUBLISHER_SERVICE_URL=http://publisher-service:8201
+    networks:
+      - microservices-network
+    restart: unless-stopped
+    depends_on:
+      - publisher-service
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://localhost:8301/actuator/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # API Gateway
+  api-gateway:
+    build:
+      context: ./APIGateway_SE181735
+      dockerfile: Dockerfile
+    image: apigateway-se181735:latest
+    container_name: api-gateway
+    ports:
+      - "8000:8000"
+    environment:
+      - AUTH_SERVICE_URL=http://user-service:8101
+      - PUBLISHER_SERVICE_URL=http://publisher-service:8201
+      - PRODUCT_SERVICE_URL=http://product-service:8301
+      - JWT_SECRET=w8AXNkJr2x7P6VYJlxXloSRT7yyAqgoaN+1mA0csR0i79X0Xp3zR9qVZDK+cdvZqJMXgvPAGXFIwOJm3LQ8+Aw==
+      - CORS_ALLOWED_ORIGINS=http://localhost:5173
+    networks:
+      - microservices-network
+    restart: unless-stopped
+    depends_on:
+      - user-service
+      - publisher-service
+      - product-service
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://localhost:8000/actuator/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+networks:
+  microservices-network:
+    driver: bridge
+    name: mss301-network
+

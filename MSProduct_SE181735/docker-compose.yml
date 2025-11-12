@@ -1,0 +1,34 @@
+services:
+  product-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: msproduct-se181735:latest
+    container_name: product-service-se181735
+    ports:
+      - "8301:8301"
+    environment:
+      # Database Configuration
+      - DB_URL=jdbc:postgresql://ep-shy-field-a1awinlu-pooler.ap-southeast-1.aws.neon.tech/ProductDB?user=neondb_owner&password=npg_BE6SelL4MpOR&sslmode=require
+      - DB_USERNAME=neondb_owner
+      - DB_PASSWORD=npg_BE6SelL4MpOR
+      # JWT Configuration
+      - JWT_SECRET=w8AXNkJr2x7P6VYJlxXloSRT7yyAqgoaN+1mA0csR0i79X0Xp3zR9qVZDK+cdvZqJMXgvPAGXFIwOJm3LQ8+Aw==
+      - JWT_EXPIRATION=3600000
+      # Service URLs (use host.docker.internal for standalone)
+      - PUBLISHER_SERVICE_URL=http://host.docker.internal:8201
+    networks:
+      - microservices-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://localhost:8301/actuator/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  microservices-network:
+    driver: bridge
+    name: mss301-network
+

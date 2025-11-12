@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="28f23f8a-5224-4d8d-a3a7-10bade6a5914" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Interface" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="HttpClientEndpointsTabState">
+    <option name="cachedRequestData" value="&lt;CachedHttpClientTabRequests&gt;&#10;  &lt;entry key=&quot;0bf3d002f91e85a374f74c35e6767065c69e66dd&quot; value=&quot;###&amp;#10;PUT http://localhost:8301/api/game&amp;#10;Content-Type: application/json&amp;#10;&amp;#10;{&amp;#10;  &amp;quot;gameId&amp;quot;: 0,&amp;#10;  &amp;quot;gameTitle&amp;quot;: &amp;quot;&amp;quot;,&amp;#10;  &amp;quot;categoryId&amp;quot;: 0,&amp;#10;  &amp;quot;publisherId&amp;quot;: 0,&amp;#10;  &amp;quot;description&amp;quot;: &amp;quot;&amp;quot;,&amp;#10;  &amp;quot;price&amp;quot;: 0,&amp;#10;  &amp;quot;releaseDate&amp;quot;: {},&amp;#10;  &amp;quot;stock&amp;quot;: 0,&amp;#10;  &amp;quot;rating&amp;quot;: 0&amp;#10;}&quot; /&gt;&#10;&lt;/CachedHttpClientTabRequests&gt;" />
+  </component>
+  <component name="KubernetesApiPersistence">{}</component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4
+}</component>
+  <component name="ProjectId" id="35CXshQN2qT84VF0019hp8oYT91" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;Spring Boot.ApiGatewaySe181735Application.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.MsProductSe181735Application.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.MsPublisherSe181735Application.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.MsUserSe181735Application.executor&quot;: &quot;Run&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Cong Tuong/Desktop/MSS_PRACTICE/PE_MSS_Practice&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;run.configurations.included.in.services&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Cong Tuong\Desktop\PE_MSS_Practice\MSProduct_SE181735\src\main\java\mss301\se181735" />
+      <recent name="C:\Users\Cong Tuong\Desktop\PE_MSS_Practice\MSPublisher_SE181735\src\main\java\mss301\se181735" />
+      <recent name="C:\Users\Cong Tuong\Desktop\PE_MSS_Practice\MSUser_SE181735\src\main\java\mss301\se181735" />
+    </key>
+  </component>
+  <component name="RunDashboard">
+    <option name="configurationTypes">
+      <set>
+        <option value="KtorApplicationConfigurationType" />
+        <option value="MicronautRunConfigurationType" />
+        <option value="QuarkusRunConfigurationType" />
+        <option value="SpringBootApplicationConfigurationType" />
+      </set>
+    </option>
+  </component>
+  <component name="RunManager" selected="Spring Boot.MsUserSe181735Application">
+    <configuration name="ApiGatewaySe181735Application" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="se181735" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="mss301.se181735.ApiGatewaySe181735Application" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MsProductSe181735Application" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="se181735 (1)" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="mss301.se181735.MsProductSe181735Application" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MsPublisherSe181735Application" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="se181735 (1) (com.mss301)" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="mss301.se181735.MsPublisherSe181735Application" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MsUserSe181735Application" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="se181735 (2) (com.mss301)" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="mss301.se181735.MsUserSe181735Application" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-fbdcb00ec9e3-intellij.indexing.shared.core-IU-251.25410.129" />
+        <option value="bundled-js-predefined-d6986cc7102b-6a121458b545-JavaScript-IU-251.25410.129" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="28f23f8a-5224-4d8d-a3a7-10bade6a5914" name="Changes" comment="" />
+      <created>1762615235722</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1762615235722</updated>
+      <workItem from="1762615236858" duration="3742000" />
+      <workItem from="1762619113311" duration="1091000" />
+      <workItem from="1762658048280" duration="42000" />
+      <workItem from="1762658102144" duration="33000" />
+      <workItem from="1762658155620" duration="43000" />
+      <workItem from="1762658214793" duration="3000" />
+      <workItem from="1762937914023" duration="10068000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

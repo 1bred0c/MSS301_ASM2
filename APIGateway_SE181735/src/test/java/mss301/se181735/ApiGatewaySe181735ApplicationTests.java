@@ -1,0 +1,13 @@
+package mss301.se181735;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class ApiGatewaySe181735ApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
