@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { gamesAPI, categoriesAPI } from '../services/api.service';
 import { motion } from 'framer-motion';
-import { Save, ArrowLeft, Building2 } from 'lucide-react';
+import { Save, ArrowLeft, Gamepad2, Sparkles } from 'lucide-react';
 import { toast } from 'react-toastify';
 
 const AddGame = () => {
@@ -65,94 +65,95 @@ const AddGame = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-950 via-purple-950/10 to-gray-950 py-8">
-      <div className="container mx-auto px-4 max-w-3xl">
+    <div className="min-h-screen bg-[#0a0118] py-12">
+      <div className="container mx-auto px-4 max-w-4xl">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
+          className="mb-10"
         >
           <button
             onClick={() => navigate('/')}
-            className="flex items-center space-x-2 text-gray-400 hover:text-purple-400 transition-colors mb-4"
+            className="flex items-center space-x-2 text-gray-400 hover:text-cyan-400 transition-colors mb-6 group"
           >
-            <ArrowLeft className="w-5 h-5" />
-            <span>Back to Library</span>
+            <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
+            <span className="font-semibold">Back to Library</span>
           </button>
-          <h1 className="text-4xl font-bold text-white">
-            Add New <span className="bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">Game</span>
-          </h1>
+          
+          <div className="flex items-center space-x-4 mb-4">
+            <div className="p-4 bg-gradient-to-br from-cyan-500/20 to-purple-500/20 rounded-2xl border border-cyan-500/30">
+              <Gamepad2 className="w-10 h-10 text-cyan-400" />
+            </div>
+            <div>
+              <h1 className="text-5xl font-black text-white">
+                Add New <span className="bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Game</span>
+              </h1>
+              <div className="flex items-center space-x-2 mt-2">
+                <Sparkles className="w-4 h-4 text-yellow-400" />
+                <p className="text-gray-400">Create your next epic adventure</p>
+              </div>
+            </div>
+          </div>
         </motion.div>
 
         {/* Form */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-gray-900/50 backdrop-blur-sm border border-purple-500/20 rounded-2xl p-8"
+          className="bg-gradient-to-br from-gray-900/90 to-gray-800/90 backdrop-blur-xl border-2 border-cyan-500/30 rounded-3xl p-10 shadow-2xl shadow-cyan-500/20"
         >
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-7">
             {/* Game Title */}
             <div>
-              <label className="block text-gray-300 mb-2 font-medium">Game Title *</label>
+              <label className="block text-cyan-400 mb-3 font-bold text-sm uppercase tracking-wider">Game Title *</label>
               <input
                 type="text"
                 name="gameTitle"
                 value={formData.gameTitle}
                 onChange={handleChange}
-                className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all"
-                placeholder="Enter game title"
+                className="w-full bg-gray-800/60 border-2 border-cyan-500/30 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/20 transition-all placeholder-gray-500 font-medium"
+                placeholder="Enter an epic game title..."
                 required
               />
             </div>
 
-            {/* Category and Publisher */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-gray-300 mb-2 font-medium">Category *</label>
-                <select
-                  name="categoryId"
-                  value={formData.categoryId}
-                  onChange={handleChange}
-                  className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors cursor-pointer"
-                  required
-                >
-                  <option value="">Select category</option>
-                  {categoriesData?.map((category) => (
-                    <option key={category.categoryId} value={category.categoryId}>
-                      {category.categoryName}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-gray-300 mb-2 font-medium">Publisher</label>
-                <div className="w-full bg-gray-800/30 border border-gray-700 rounded-lg px-4 py-3 text-gray-400 flex items-center">
-                  <Building2 className="w-5 h-5 mr-2 text-purple-400" />
-                  <span className="font-semibold text-purple-300">MSS301</span>
-                  <span className="ml-2 text-xs bg-purple-500/20 px-2 py-0.5 rounded border border-purple-500/30">Default</span>
-                </div>
-              </div>
+            {/* Category */}
+            <div>
+              <label className="block text-purple-400 mb-3 font-bold text-sm uppercase tracking-wider">Category *</label>
+              <select
+                name="categoryId"
+                value={formData.categoryId}
+                onChange={handleChange}
+                className="w-full bg-gray-800/60 border-2 border-purple-500/30 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-purple-400 focus:ring-4 focus:ring-purple-500/20 transition-all cursor-pointer font-medium"
+                required
+              >
+                <option value="">Select a category</option>
+                {categoriesData?.map((category) => (
+                  <option key={category.categoryId} value={category.categoryId}>
+                    {category.categoryName}
+                  </option>
+                ))}
+              </select>
             </div>
 
             {/* Description */}
             <div>
-              <label className="block text-gray-300 mb-2 font-medium">Description</label>
+              <label className="block text-pink-400 mb-3 font-bold text-sm uppercase tracking-wider">Description</label>
               <textarea
                 name="description"
                 value={formData.description}
                 onChange={handleChange}
-                rows="4"
-                className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all resize-none"
-                placeholder="Describe the game, its features, and gameplay..."
+                rows="5"
+                className="w-full bg-gray-800/60 border-2 border-pink-500/30 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-pink-400 focus:ring-4 focus:ring-pink-500/20 transition-all resize-none placeholder-gray-500 font-medium"
+                placeholder="Describe the game's features, storyline, and gameplay mechanics..."
               />
             </div>
 
             {/* Price, Stock, and Rating */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div>
-                <label className="block text-gray-300 mb-2 font-medium">Price ($) *</label>
+                <label className="block text-green-400 mb-3 font-bold text-sm uppercase tracking-wider">Price ($) *</label>
                 <input
                   type="number"
                   name="price"
@@ -160,28 +161,28 @@ const AddGame = () => {
                   onChange={handleChange}
                   step="0.01"
                   min="0"
-                  className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all"
+                  className="w-full bg-gray-800/60 border-2 border-green-500/30 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-green-400 focus:ring-4 focus:ring-green-500/20 transition-all placeholder-gray-500 font-medium"
                   placeholder="0.00"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-gray-300 mb-2 font-medium">Stock *</label>
+                <label className="block text-blue-400 mb-3 font-bold text-sm uppercase tracking-wider">Stock *</label>
                 <input
                   type="number"
                   name="stock"
                   value={formData.stock}
                   onChange={handleChange}
                   min="0"
-                  className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all"
+                  className="w-full bg-gray-800/60 border-2 border-blue-500/30 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-500/20 transition-all placeholder-gray-500 font-medium"
                   placeholder="0"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-gray-300 mb-2 font-medium">Rating (1-5) *</label>
+                <label className="block text-yellow-400 mb-3 font-bold text-sm uppercase tracking-wider">Rating (1-5) *</label>
                 <input
                   type="number"
                   name="rating"
@@ -189,7 +190,7 @@ const AddGame = () => {
                   onChange={handleChange}
                   min="1"
                   max="5"
-                  className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all"
+                  className="w-full bg-gray-800/60 border-2 border-yellow-500/30 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-yellow-400 focus:ring-4 focus:ring-yellow-500/20 transition-all placeholder-gray-500 font-medium"
                   required
                 />
               </div>
@@ -197,27 +198,27 @@ const AddGame = () => {
 
             {/* Release Date */}
             <div>
-              <label className="block text-gray-300 mb-2 font-medium">Release Date *</label>
+              <label className="block text-orange-400 mb-3 font-bold text-sm uppercase tracking-wider">Release Date *</label>
               <input
                 type="date"
                 name="releaseDate"
                 value={formData.releaseDate}
                 onChange={handleChange}
-                className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all cursor-pointer"
+                className="w-full bg-gray-800/60 border-2 border-orange-500/30 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-500/20 transition-all cursor-pointer font-medium"
                 required
               />
             </div>
 
             {/* Submit Button */}
             <motion.button
-              whileHover={{ scale: 1.02 }}
+              whileHover={{ scale: 1.02, boxShadow: "0 20px 40px rgba(34,211,238,0.4)" }}
               whileTap={{ scale: 0.98 }}
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-purple-500/30 disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none"
+              className="w-full flex items-center justify-center space-x-3 bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 hover:from-cyan-600 hover:via-purple-600 hover:to-pink-600 text-white font-black py-5 rounded-2xl transition-all shadow-2xl shadow-cyan-500/40 disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none text-lg relative overflow-hidden group"
             >
-              <Save className="w-5 h-5" />
-              <span>{loading ? 'Adding Game...' : 'Add Game'}</span>
+              <Save className="w-6 h-6 group-hover:scale-110 transition-transform" />
+              <span>{loading ? 'Adding Game...' : 'Add Game to Library'}</span>
             </motion.button>
           </form>
         </motion.div>

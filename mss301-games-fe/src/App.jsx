@@ -25,7 +25,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <Router>
-          <div className="min-h-screen bg-gray-950">
+          <div className="min-h-screen bg-[#0a0118]">
             <Navbar />
             <Routes>
               <Route path="/login" element={<Login />} />
@@ -66,6 +66,11 @@ function App() {
               draggable
               pauseOnHover
               theme="dark"
+              toastStyle={{
+                background: 'linear-gradient(135deg, #1f2937 0%, #111827 100%)',
+                border: '1px solid rgba(34, 211, 238, 0.3)',
+                backdropFilter: 'blur(10px)',
+              }}
             />
           </div>
         </Router>

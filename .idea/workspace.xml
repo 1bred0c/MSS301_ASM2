@@ -5,10 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="28f23f8a-5224-4d8d-a3a7-10bade6a5914" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/APIGateway_SE181735/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/APIGateway_SE181735/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MSUser_SE181735/src/main/java/mss301/se181735/config/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/MSUser_SE181735/src/main/java/mss301/se181735/config/SecurityConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mss301-games-fe/src/config/api.js" beforeDir="false" afterPath="$PROJECT_DIR$/mss301-games-fe/src/config/api.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mss301-games-fe/src/pages/AddGame.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/mss301-games-fe/src/pages/AddGame.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mss301-games-fe/src/pages/EditGame.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/mss301-games-fe/src/pages/EditGame.jsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -145,7 +143,7 @@
       <workItem from="1762658102144" duration="33000" />
       <workItem from="1762658155620" duration="43000" />
       <workItem from="1762658214793" duration="3000" />
-      <workItem from="1762937914023" duration="13497000" />
+      <workItem from="1762937914023" duration="14303000" />
     </task>
     <servers />
   </component>
