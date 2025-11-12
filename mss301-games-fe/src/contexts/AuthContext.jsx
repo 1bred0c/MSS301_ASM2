@@ -19,11 +19,17 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (username, password) => {
     try {
+      // Clear any existing tokens before login
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      
+      console.log('Login attempt:', { username, passwordHash: password });
       const response = await authAPI.login({
         username,
         passwordHash: password,
       });
       
+      console.log('Login response:', response.data);
       const { token } = response.data;
       localStorage.setItem('token', token);
       localStorage.setItem('user', JSON.stringify({ username }));
@@ -31,6 +37,11 @@ export const AuthProvider = ({ children }) => {
       toast.success('Login successful!');
       return true;
     } catch (error) {
+      console.error('Login error:', {
+        status: error.response?.status,
+        data: error.response?.data,
+        message: error.message
+      });
       toast.error(error.response?.data?.message || 'Login failed');
       return false;
     }
