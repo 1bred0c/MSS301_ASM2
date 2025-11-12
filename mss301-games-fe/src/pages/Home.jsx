@@ -55,9 +55,8 @@ const Home = () => {
         setSelectedGame(null);
     };
 
-    // Find category and publisher for selected game
+    // Find category for selected game
     const selectedCategory_data = categoriesData?.find(c => c.categoryId === selectedGame?.categoryId);
-    const selectedPublisher = null; // We'll add this when publisher data is available
 
     if (gamesLoading) {
         return (
@@ -99,17 +98,17 @@ const Home = () => {
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                             placeholder="Search games..."
-                            className="w-full bg-gray-900/50 border border-purple-500/20 rounded-xl px-12 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition-colors"
+                            className="w-full bg-gray-900/60 border border-purple-500/30 rounded-xl px-12 py-3.5 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all shadow-lg shadow-purple-500/10"
                         />
                     </div>
 
                     {/* Category Filter */}
-                    <div className="relative min-w-[200px]">
-                        <Filter className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-500" />
+                    <div className="relative min-w-[240px]">
+                        <Filter className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-500 pointer-events-none z-10" />
                         <select
                             value={selectedCategory}
                             onChange={(e) => setSelectedCategory(e.target.value)}
-                            className="w-full bg-gray-900/50 border border-purple-500/20 rounded-xl px-12 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors appearance-none cursor-pointer"
+                            className="w-full bg-gray-900/60 border border-purple-500/30 rounded-xl px-12 py-3.5 text-white focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all appearance-none cursor-pointer shadow-lg shadow-purple-500/10"
                         >
                             <option value="all">All Categories</option>
                             {categoriesData?.map((category) => (
@@ -128,8 +127,8 @@ const Home = () => {
                         animate={{ opacity: 1 }}
                         className="text-center py-20"
                     >
-                        <div className="inline-block p-8 bg-gray-900/50 rounded-2xl border border-purple-500/20">
-                            <p className="text-gray-500 text-xl mb-2">No games found</p>
+                        <div className="inline-block p-8 bg-gray-900/60 rounded-2xl border border-purple-500/30 shadow-xl">
+                            <p className="text-gray-400 text-xl mb-2">No games found</p>
                             <p className="text-gray-600 text-sm">Try adjusting your search or filters</p>
                         </div>
                     </motion.div>
@@ -157,7 +156,6 @@ const Home = () => {
                     <GameDetailModal
                         game={selectedGame}
                         category={selectedCategory_data}
-                        publisher={selectedPublisher}
                         onClose={closeModal}
                     />
                 )}

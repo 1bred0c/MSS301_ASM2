@@ -1,9 +1,10 @@
 // API Configuration
 export const API_CONFIG = {
-  // Use proxy for development (localhost), direct URL for production
-  BASE_URL: import.meta.env.PROD 
-    ? 'https://apigateway-se181735-production.up.railway.app' 
-    : '',
+  // Use environment variable or fallback to hardcoded URL
+  BASE_URL: import.meta.env.VITE_API_BASE_URL || 
+    (import.meta.env.PROD 
+      ? 'https://apigateway-se181735-production.up.railway.app' 
+      : 'http://localhost:8080'),
   ENDPOINTS: {
     LOGIN: '/api/auth/login',
     GAMES: '/api/game',

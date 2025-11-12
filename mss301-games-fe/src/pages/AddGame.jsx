@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { gamesAPI, categoriesAPI, publishersAPI } from '../services/api.service';
+import { gamesAPI, categoriesAPI } from '../services/api.service';
 import { motion } from 'framer-motion';
-import { Save, ArrowLeft } from 'lucide-react';
+import { Save, ArrowLeft, Building2 } from 'lucide-react';
 import { toast } from 'react-toastify';
 
 const AddGame = () => {
@@ -11,7 +11,7 @@ const AddGame = () => {
   const [formData, setFormData] = useState({
     gameTitle: '',
     categoryId: '',
-    publisherId: '',
+    publisherId: '1', // Set cứng publisher = 1 (MSS301)
     description: '',
     price: '',
     releaseDate: '',
@@ -20,19 +20,11 @@ const AddGame = () => {
   });
   const [loading, setLoading] = useState(false);
 
-  // Fetch categories and publishers
+  // Fetch categories only
   const { data: categoriesData } = useQuery({
     queryKey: ['categories'],
     queryFn: async () => {
       const response = await categoriesAPI.getAll();
-      return response.data;
-    },
-  });
-
-  const { data: publishersData } = useQuery({
-    queryKey: ['publishers'],
-    queryFn: async () => {
-      const response = await publishersAPI.getAll();
       return response.data;
     },
   });
@@ -108,7 +100,7 @@ const AddGame = () => {
                 name="gameTitle"
                 value={formData.gameTitle}
                 onChange={handleChange}
-                className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"
+                className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all"
                 placeholder="Enter game title"
                 required
               />
@@ -122,7 +114,7 @@ const AddGame = () => {
                   name="categoryId"
                   value={formData.categoryId}
                   onChange={handleChange}
-                  className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"
+                  className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors cursor-pointer"
                   required
                 >
                   <option value="">Select category</option>
@@ -135,21 +127,12 @@ const AddGame = () => {
               </div>
 
               <div>
-                <label className="block text-gray-300 mb-2 font-medium">Publisher *</label>
-                <select
-                  name="publisherId"
-                  value={formData.publisherId}
-                  onChange={handleChange}
-                  className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"
-                  required
-                >
-                  <option value="">Select publisher</option>
-                  {publishersData?.map((publisher) => (
-                    <option key={publisher.publisherId} value={publisher.publisherId}>
-                      {publisher.publisherName}
-                    </option>
-                  ))}
-                </select>
+                <label className="block text-gray-300 mb-2 font-medium">Publisher</label>
+                <div className="w-full bg-gray-800/30 border border-gray-700 rounded-lg px-4 py-3 text-gray-400 flex items-center">
+                  <Building2 className="w-5 h-5 mr-2 text-purple-400" />
+                  <span className="font-semibold text-purple-300">MSS301</span>
+                  <span className="ml-2 text-xs bg-purple-500/20 px-2 py-0.5 rounded border border-purple-500/30">Default</span>
+                </div>
               </div>
             </div>
 
@@ -161,8 +144,8 @@ const AddGame = () => {
                 value={formData.description}
                 onChange={handleChange}
                 rows="4"
-                className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors resize-none"
-                placeholder="Enter game description"
+                className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all resize-none"
+                placeholder="Describe the game, its features, and gameplay..."
               />
             </div>
 
@@ -177,7 +160,7 @@ const AddGame = () => {
                   onChange={handleChange}
                   step="0.01"
                   min="0"
-                  className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"
+                  className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all"
                   placeholder="0.00"
                   required
                 />
@@ -191,7 +174,7 @@ const AddGame = () => {
                   value={formData.stock}
                   onChange={handleChange}
                   min="0"
-                  className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"
+                  className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all"
                   placeholder="0"
                   required
                 />
@@ -206,7 +189,7 @@ const AddGame = () => {
                   onChange={handleChange}
                   min="1"
                   max="5"
-                  className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"
+                  className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all"
                   required
                 />
               </div>
@@ -220,7 +203,7 @@ const AddGame = () => {
                 name="releaseDate"
                 value={formData.releaseDate}
                 onChange={handleChange}
-                className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"
+                className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all cursor-pointer"
                 required
               />
             </div>
@@ -231,7 +214,7 @@ const AddGame = () => {
               whileTap={{ scale: 0.98 }}
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-3 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-purple-500/30 disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none"
             >
               <Save className="w-5 h-5" />
               <span>{loading ? 'Adding Game...' : 'Add Game'}</span>

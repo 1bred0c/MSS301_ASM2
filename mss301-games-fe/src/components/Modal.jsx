@@ -23,7 +23,7 @@ const Modal = ({ isOpen, onClose, children }) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-lg"
           onClick={onClose}
         >
           <motion.div
@@ -31,13 +31,13 @@ const Modal = ({ isOpen, onClose, children }) => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.2 }}
-            className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-gray-900/95 backdrop-blur-xl border border-purple-500/30 rounded-2xl shadow-2xl shadow-purple-500/20"
+            className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-gray-900/98 backdrop-blur-xl border border-purple-500/40 rounded-2xl shadow-2xl shadow-purple-500/30"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 z-10 p-2 bg-gray-800/80 hover:bg-red-500/20 text-gray-400 hover:text-red-400 rounded-lg transition-all border border-gray-700 hover:border-red-500/30"
+              className="absolute top-4 right-4 z-10 p-2.5 bg-gray-800/90 hover:bg-red-500/20 text-gray-400 hover:text-red-400 rounded-lg transition-all border border-gray-700 hover:border-red-500/50 shadow-lg"
             >
               <X className="w-6 h-6" />
             </button>
@@ -53,7 +53,7 @@ const Modal = ({ isOpen, onClose, children }) => {
 export default Modal;
 
 // GameDetailModal Component
-export const GameDetailModal = ({ game, category, publisher, onClose }) => {
+export const GameDetailModal = ({ game, category, onClose }) => {
   // Random thumbnail - always call hooks at top level
   const getRandomThumbnail = () => {
     const thumbnailCount = 5;
@@ -109,7 +109,7 @@ export const GameDetailModal = ({ game, category, publisher, onClose }) => {
 
           {/* Game Details Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex items-center space-x-3 p-4 bg-gray-800/50 rounded-xl border border-gray-700/50">
+            <div className="flex items-center space-x-3 p-4 bg-gray-800/60 rounded-xl border border-gray-700/60 hover:border-cyan-500/40 transition-colors">
               <Tag className="w-5 h-5 text-cyan-400" />
               <div>
                 <p className="text-gray-400 text-sm">Category</p>
@@ -117,15 +117,15 @@ export const GameDetailModal = ({ game, category, publisher, onClose }) => {
               </div>
             </div>
 
-            <div className="flex items-center space-x-3 p-4 bg-gray-800/50 rounded-xl border border-gray-700/50">
+            <div className="flex items-center space-x-3 p-4 bg-gray-800/60 rounded-xl border border-gray-700/60 hover:border-purple-500/40 transition-colors">
               <Building2 className="w-5 h-5 text-purple-400" />
               <div>
                 <p className="text-gray-400 text-sm">Publisher</p>
-                <p className="text-white font-semibold">{publisher?.publisherName || 'Unknown'}</p>
+                <p className="text-white font-semibold">MSS301</p>
               </div>
             </div>
 
-            <div className="flex items-center space-x-3 p-4 bg-gray-800/50 rounded-xl border border-gray-700/50">
+            <div className="flex items-center space-x-3 p-4 bg-gray-800/60 rounded-xl border border-gray-700/60 hover:border-green-500/40 transition-colors">
               <DollarSign className="w-5 h-5 text-green-400" />
               <div>
                 <p className="text-gray-400 text-sm">Price</p>
@@ -133,7 +133,7 @@ export const GameDetailModal = ({ game, category, publisher, onClose }) => {
               </div>
             </div>
 
-            <div className="flex items-center space-x-3 p-4 bg-gray-800/50 rounded-xl border border-gray-700/50">
+            <div className="flex items-center space-x-3 p-4 bg-gray-800/60 rounded-xl border border-gray-700/60 hover:border-blue-500/40 transition-colors">
               <Package className="w-5 h-5 text-blue-400" />
               <div>
                 <p className="text-gray-400 text-sm">Stock Available</p>
@@ -143,7 +143,7 @@ export const GameDetailModal = ({ game, category, publisher, onClose }) => {
               </div>
             </div>
 
-            <div className="flex items-center space-x-3 p-4 bg-gray-800/50 rounded-xl border border-gray-700/50 md:col-span-2">
+            <div className="flex items-center space-x-3 p-4 bg-gray-800/60 rounded-xl border border-gray-700/60 hover:border-pink-500/40 transition-colors md:col-span-2">
               <Calendar className="w-5 h-5 text-pink-400" />
               <div>
                 <p className="text-gray-400 text-sm">Release Date</p>
@@ -164,7 +164,7 @@ export const GameDetailModal = ({ game, category, publisher, onClose }) => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               disabled={game.stock === 0}
-              className="flex items-center justify-center space-x-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 disabled:from-gray-700 disabled:to-gray-800 text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-purple-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex items-center justify-center space-x-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 disabled:from-gray-700 disabled:to-gray-800 text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-purple-500/30 disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none"
             >
               <Gamepad2 className="w-5 h-5" />
               <span>{game.stock > 0 ? 'Play Now' : 'Out of Stock'}</span>
@@ -173,7 +173,7 @@ export const GameDetailModal = ({ game, category, publisher, onClose }) => {
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="flex items-center justify-center space-x-2 bg-red-500/20 hover:bg-red-500/30 text-red-400 border-2 border-red-500/30 hover:border-red-500/50 font-bold py-4 rounded-xl transition-all"
+              className="flex items-center justify-center space-x-2 bg-red-500/20 hover:bg-red-500/30 text-red-400 border-2 border-red-500/40 hover:border-red-500/60 font-bold py-4 rounded-xl transition-all"
             >
               <Heart className="w-5 h-5" />
               <span>Add to Wishlist</span>

@@ -51,7 +51,7 @@ const Login = () => {
         <motion.div
           initial={{ y: 20 }}
           animate={{ y: 0 }}
-          className="bg-gray-900/50 backdrop-blur-sm border border-purple-500/20 rounded-2xl p-8 shadow-2xl"
+          className="bg-gray-900/60 backdrop-blur-md border border-purple-500/30 rounded-2xl p-8 shadow-2xl shadow-purple-500/20"
         >
           <h2 className="text-2xl font-bold text-white mb-6">Login to Continue</h2>
           
@@ -65,7 +65,7 @@ const Login = () => {
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-10 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"
+                  className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-10 py-3 text-white focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all"
                   placeholder="Enter username"
                   required
                 />
@@ -81,7 +81,7 @@ const Login = () => {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-10 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"
+                  className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-10 py-3 text-white focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all"
                   placeholder="Enter password"
                   required
                 />
@@ -94,7 +94,7 @@ const Login = () => {
               whileTap={{ scale: 0.98 }}
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-3 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-purple-500/30 disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none"
             >
               {loading ? 'Logging in...' : 'Login'}
             </motion.button>
