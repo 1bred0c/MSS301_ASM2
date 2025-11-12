@@ -1,14 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { gamesAPI, categoriesAPI } from '../services/api.service';
 import GameCard from '../components/GameCard';
+import { GameDetailModal } from '../components/Modal';
 import { motion } from 'framer-motion';
-import { Search, Filter, Loader } from 'lucide-react';
+import { Search, Filter, Loader, Sparkles } from 'lucide-react';
 import { toast } from 'react-toastify';
 
 const Home = () => {
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedCategory, setSelectedCategory] = useState('all');
+    const [selectedGame, setSelectedGame] = useState(null);
 
     // Fetch games
     const { data: gamesData, isLoading: gamesLoading, refetch } = useQuery({
@@ -45,6 +47,18 @@ const Home = () => {
         }
     };
 
+    const handleViewDetails = (game) => {
+        setSelectedGame(game);
+    };
+
+    const closeModal = () => {
+        setSelectedGame(null);
+    };
+
+    // Find category and publisher for selected game
+    const selectedCategory_data = categoriesData?.find(c => c.categoryId === selectedGame?.categoryId);
+    const selectedPublisher = null; // We'll add this when publisher data is available
+
     if (gamesLoading) {
         return (
             <div className="flex items-center justify-center min-h-screen bg-gray-950">
@@ -62,10 +76,13 @@ const Home = () => {
                     animate={{ opacity: 1, y: 0 }}
                     className="mb-8"
                 >
-                    <h1 className="text-4xl md:text-5xl font-bold text-white mb-2">
-                        Game <span className="bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">Library</span>
-                    </h1>
-                    <p className="text-gray-400">Discover and manage your game collection</p>
+                    <div className="flex items-center space-x-3 mb-3">
+                        <Sparkles className="w-10 h-10 text-purple-500" />
+                        <h1 className="text-4xl md:text-5xl font-bold text-white">
+                            Game <span className="bg-gradient-to-r from-purple-400 via-pink-500 to-cyan-400 bg-clip-text text-transparent">Library</span>
+                        </h1>
+                    </div>
+                    <p className="text-gray-400 text-lg">Discover and manage your epic game collection</p>
                 </motion.div>
 
                 {/* Search and Filter */}
@@ -111,7 +128,10 @@ const Home = () => {
                         animate={{ opacity: 1 }}
                         className="text-center py-20"
                     >
-                        <p className="text-gray-500 text-xl">No games found</p>
+                        <div className="inline-block p-8 bg-gray-900/50 rounded-2xl border border-purple-500/20">
+                            <p className="text-gray-500 text-xl mb-2">No games found</p>
+                            <p className="text-gray-600 text-sm">Try adjusting your search or filters</p>
+                        </div>
                     </motion.div>
                 ) : (
                     <motion.div
@@ -124,12 +144,22 @@ const Home = () => {
                                 key={game.gameId}
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: index * 0.1 }}
+                                transition={{ delay: index * 0.05, duration: 0.3 }}
                             >
-                                <GameCard game={game} onDelete={handleDelete} />
+                                <GameCard game={game} onDelete={handleDelete} onViewDetails={handleViewDetails} />
                             </motion.div>
                         ))}
                     </motion.div>
+                )}
+
+                {/* Game Detail Modal */}
+                {selectedGame && (
+                    <GameDetailModal
+                        game={selectedGame}
+                        category={selectedCategory_data}
+                        publisher={selectedPublisher}
+                        onClose={closeModal}
+                    />
                 )}
             </div>
         </div>

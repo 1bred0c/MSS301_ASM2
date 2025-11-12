@@ -21,11 +21,19 @@ const Navbar = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2 group">
-            <Gamepad2 className="w-8 h-8 text-purple-500 group-hover:text-purple-400 transition-colors" />
-            <span className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
-              GameVault
-            </span>
+          <Link to="/" className="flex items-center space-x-3 group">
+            <motion.div
+              animate={{ rotate: [0, 5, -5, 0] }}
+              transition={{ duration: 3, repeat: Infinity, repeatDelay: 2 }}
+            >
+              <Gamepad2 className="w-8 h-8 text-purple-500 group-hover:text-purple-400 transition-colors" />
+            </motion.div>
+            <div className="flex flex-col">
+              <span className="text-2xl font-bold bg-gradient-to-r from-purple-400 via-pink-500 to-cyan-400 bg-clip-text text-transparent leading-none">
+                MSS301 Games
+              </span>
+              <span className="text-[10px] text-gray-500 uppercase tracking-wider">Your Gaming Portal</span>
+            </div>
           </Link>
 
           {/* Navigation Links */}

@@ -32,16 +32,19 @@ const Login = () => {
         {/* Logo */}
         <div className="text-center mb-8">
           <motion.div
-            animate={{ rotate: [0, 10, -10, 0] }}
+            animate={{ 
+              rotate: [0, 10, -10, 0],
+              scale: [1, 1.1, 1.1, 1]
+            }}
             transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
             className="inline-block"
           >
-            <Gamepad2 className="w-20 h-20 text-purple-500 mx-auto mb-4" />
+            <Gamepad2 className="w-20 h-20 text-purple-500 mx-auto mb-4 drop-shadow-[0_0_15px_rgba(139,92,246,0.5)]" />
           </motion.div>
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent mb-2">
-            GameVault
+          <h1 className="text-5xl font-bold bg-gradient-to-r from-purple-400 via-pink-500 to-cyan-400 bg-clip-text text-transparent mb-2">
+            MSS301 Games
           </h1>
-          <p className="text-gray-400">Your Ultimate Gaming Portal</p>
+          <p className="text-gray-400 text-lg">Your Ultimate Gaming Portal</p>
         </div>
 
         {/* Login Form */}
